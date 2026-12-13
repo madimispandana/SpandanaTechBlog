@@ -33,7 +33,7 @@ jobs:
 
       - name: Build static site and prerender articles
         env:
-          BASE_PATH: /spandana-tech-blog/
+          BASE_PATH: /SpandanaTechBlog/
         run: npm run build
 
       - name: Configure GitHub Pages

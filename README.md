@@ -3,8 +3,8 @@
 > **Learning. Building. Sharing.**
 > A personal technical journal built as a 100% static website with a Red Noir editorial design, GitHub Pages deployment, and code-free publishing via **Pages CMS**.
 
-- **Target Repository:** `spandana-tech-blog`
-- **Public URL:** `https://madimispandana.github.io/spandana-tech-blog/`
+- **Target Repository:** `SpandanaTechBlog`
+- **Public URL:** `https://madimispandana.github.io/SpandanaTechBlog/`
 - **Hosting & CMS Cost:** $0 / free forever (GitHub Pages + Pages CMS + GitHub Actions, no backend or database)
 
 ---
@@ -12,7 +12,7 @@
 ## Project Structure
 
 ```text
-spandana-tech-blog/
+SpandanaTechBlog/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml                  # Automated GitHub Pages build & deploy
@@ -59,7 +59,7 @@ npm run dev
 # Build static site for root path ("/")
 npm run build
 
-# Build static site with GitHub Pages base path ("/spandana-tech-blog/")
+# Build static site with GitHub Pages base path ("/SpandanaTechBlog/")
 npm run build:gh-pages
 
 # Preview built static site locally
@@ -80,14 +80,14 @@ During `npm run build`, Vite compiles the assets and `scripts/prerender.ts` gene
 
 ## GitHub Pages Deployment Instructions
 
-1. **Create or open the repository** named `spandana-tech-blog` under your GitHub account (`madimispandana`).
+1. **Create or open the repository** named `SpandanaTechBlog` under your GitHub account (`madimispandana`).
 2. **Push this project** to the `main` branch:
    ```bash
    git init
    git add .
    git commit -m "Initial commit: Spandana's Tech Journal"
    git branch -M main
-   git remote add origin https://github.com/madimispandana/spandana-tech-blog.git
+   git remote add origin https://github.com/madimispandana/SpandanaTechBlog.git
    git push -u origin main
    ```
 3. **Enable GitHub Pages via GitHub Actions:**
@@ -96,7 +96,7 @@ During `npm run build`, Vite compiles the assets and `scripts/prerender.ts` gene
    - Under **Build and deployment -> Source**, select **GitHub Actions**.
 4. **Verify deployment:**
    - Open the **Actions** tab and wait for the **Deploy Spandana's Tech Journal to GitHub Pages** workflow to finish (typically 1–2 minutes).
-   - Visit `https://madimispandana.github.io/spandana-tech-blog/`.
+   - Visit `https://madimispandana.github.io/SpandanaTechBlog/`.
 
 ---
 
@@ -105,8 +105,8 @@ During `npm run build`, Vite compiles the assets and `scripts/prerender.ts` gene
 This project already includes a configured `.pages.yml` file at the repository root.
 
 1. Go to [https://app.pagescms.org](https://app.pagescms.org) and click **Sign in with GitHub**.
-2. Authorize Pages CMS and grant access to your `spandana-tech-blog` repository.
-3. Select the **`spandana-tech-blog`** repository and the **`main`** branch inside Pages CMS.
+2. Authorize Pages CMS and grant access to your `SpandanaTechBlog` repository.
+3. Select the **`SpandanaTechBlog`** repository and the **`main`** branch inside Pages CMS.
 4. Pages CMS will automatically detect `.pages.yml` and display two sections in the sidebar:
    - **Articles** (`content/blog`) — create, edit, feature, draft, or delete blog posts.
    - **Categories Directory** (`content/settings/categories.json`) — manage category names and descriptions.
@@ -116,7 +116,7 @@ This project already includes a configured `.pages.yml` file at the repository r
 
 ## How to Publish Your First Article Without Writing Code
 
-1. Open [https://app.pagescms.org](https://app.pagescms.org) and select **`spandana-tech-blog`**.
+1. Open [https://app.pagescms.org](https://app.pagescms.org) and select **`SpandanaTechBlog`**.
 2. Click **Articles** in the sidebar, then click **Add an entry**.
 3. Fill in the form fields:
    - **Title:** Your article headline (required).
@@ -131,7 +131,7 @@ This project already includes a configured `.pages.yml` file at the repository r
    - **Cover Image Alt Text:** Short description of the image for accessibility.
    - **Article Body:** Write your post using the visual rich-text editor (headings, lists, code blocks, tables, links, blockquotes, and inline images).
 4. Click **Save**.
-5. Pages CMS commits the new Markdown file directly to `main`. GitHub Actions automatically rebuilds the site and publishes your new article page to `https://madimispandana.github.io/spandana-tech-blog/blog/<slug>/` within 1–2 minutes.
+5. Pages CMS commits the new Markdown file directly to `main`. GitHub Actions automatically rebuilds the site and publishes your new article page to `https://madimispandana.github.io/SpandanaTechBlog/blog/<slug>/` within 1–2 minutes.
 
 ---
 

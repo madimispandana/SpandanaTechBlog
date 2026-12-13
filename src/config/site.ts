@@ -9,8 +9,8 @@ export const SITE_CONFIG = {
   authorName: 'Spandana',
   authorBioShort:
     "Hi, I'm Spandana. I'm a software developer who enjoys learning, building applications and exploring emerging technologies. This journal is where I share my learnings and experiences.",
-  productionUrl: 'https://madimispandana.github.io/spandana-tech-blog',
-  repositoryName: 'spandana-tech-blog',
+  productionUrl: 'https://madimispandana.github.io/SpandanaTechBlog',
+  repositoryName: 'SpandanaTechBlog',
   social: {
     // Update these placeholder URLs with your actual social profile URLs in src/config/site.ts
     linkedin: 'https://www.linkedin.com/in/your-linkedin-profile',

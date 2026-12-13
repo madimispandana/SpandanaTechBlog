@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build && tsx scripts/prerender.ts",
-    "build:gh-pages": "BASE_PATH=/spandana-tech-blog/ vite build && BASE_PATH=/spandana-tech-blog/ tsx scripts/prerender.ts",
+    "build:gh-pages": "BASE_PATH=/SpandanaTechBlog/ vite build && BASE_PATH=/SpandanaTechBlog/ tsx scripts/prerender.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"

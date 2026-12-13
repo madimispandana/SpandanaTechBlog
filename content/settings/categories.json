@@ -31,6 +31,10 @@
     {
       "name": "Career & Learning",
       "description": "Study notes, technical writing habits, and reflections on continuous growth in engineering."
+    },
+    {
+      "name": "SQL",
+      "description": "Database Design, Normalization, DDL, DML, Joins, Constraints, NoSQL"
     }
   ]
 }

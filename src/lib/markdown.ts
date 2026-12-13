@@ -59,8 +59,19 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function decodeHtmlEntities(value: string): string {
+  return value
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/g, '').trim();
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, '')).trim();
 }
 
 function splitFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
@@ -192,8 +203,8 @@ export function parseArticleMarkdown(
     usedIds.set(baseId, seen + 1);
     const id = seen === 0 ? baseId : `${baseId}-${seen + 1}`;
 
-    if (token.depth === 2 || token.depth === 3) {
-      toc.push({ id, text: plain, level: token.depth });
+    if (token.depth >= 1 && token.depth <= 4) {
+      toc.push({ id, text: plain, level: token.depth as TocItem['level'] });
     }
 
     return `<h${token.depth} id="${escapeHtml(id)}" class="article-heading scroll-mt-28"><a href="#${escapeHtml(id)}" class="heading-anchor" aria-label="Link to ${escapeHtml(plain)}">${innerHtml}</a></h${token.depth}>`;

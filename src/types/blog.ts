@@ -1,7 +1,7 @@
 export interface TocItem {
   id: string;
   text: string;
-  level: 2 | 3;
+  level: 1 | 2 | 3 | 4;
 }
 
 export interface ArticleFrontmatter {

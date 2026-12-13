@@ -57,7 +57,7 @@ export function ArticlePage({ slug }: ArticlePageProps) {
 
   // Active TOC heading tracking
   useEffect(() => {
-    if (typeof window === 'undefined' || !article || article.toc.length < 2) return;
+    if (typeof window === 'undefined' || !article || article.toc.length === 0) return;
     setActiveHeadingId(article.toc[0]?.id || '');
 
     const headingElements = article.toc
@@ -114,7 +114,14 @@ export function ArticlePage({ slug }: ArticlePageProps) {
   }
 
   const relatedArticles = getRelatedArticles(article, articles, 3);
-  const showToc = article.toc.length >= 2;
+  const showToc = article.toc.length >= 1;
+  const minTocLevel = showToc ? Math.min(...article.toc.map((item) => item.level)) : 2;
+  const getTocIndentClass = (level: number) => {
+    const depth = Math.max(0, level - minTocLevel);
+    if (depth === 0) return '';
+    if (depth === 1) return 'pl-3.5';
+    return 'pl-6';
+  };
 
   const handleShare = async () => {
     const shareUrl =
@@ -247,16 +254,16 @@ export function ArticlePage({ slug }: ArticlePageProps) {
         {showToc && (
           <details className="mt-8 rounded-xl border border-white/[0.08] bg-[#0B0B0F] p-4 lg:hidden">
             <summary className="cursor-pointer font-display text-sm font-semibold text-white">
-              Table of Contents
+              On This Page
             </summary>
             <nav aria-label="Article table of contents" className="mt-3 space-y-2 border-t border-white/[0.06] pt-3">
               {article.toc.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`block text-xs leading-snug text-zinc-400 transition-colors hover:text-white ${
-                    item.level === 3 ? 'pl-4' : ''
-                  }`}
+                  className={`block text-xs leading-snug text-zinc-400 transition-colors hover:text-white ${getTocIndentClass(
+                    item.level
+                  )}`}
                 >
                   {item.text}
                 </a>
@@ -344,9 +351,9 @@ export function ArticlePage({ slug }: ArticlePageProps) {
                       <a
                         key={item.id}
                         href={`#${item.id}`}
-                        className={`block text-xs leading-relaxed transition-colors ${
-                          item.level === 3 ? 'pl-3.5' : ''
-                        } ${
+                        className={`block text-xs leading-relaxed transition-colors ${getTocIndentClass(
+                          item.level
+                        )} ${
                           active
                             ? 'font-medium text-[#FF6B7F]'
                             : 'text-zinc-400 hover:text-white'

@@ -180,6 +180,16 @@
   margin-top: 1.35rem;
 }
 
+.article-prose h1 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
 .article-prose h2 {
   margin-top: 2.75rem;
   margin-bottom: 0.9rem;
@@ -199,6 +209,16 @@
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.38;
+  color: #f4f4f5;
+}
+
+.article-prose h4 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.075rem;
+  font-weight: 600;
+  line-height: 1.42;
   color: #f4f4f5;
 }
 

@@ -2,6 +2,7 @@ media:
   input: public/assets/images
   output: /assets/images
   categories: [image]
+  rename: safe
 
 content:
   - name: blog
@@ -9,6 +10,7 @@ content:
     type: collection
     path: content/blog
     filename: "{primary}.md"
+    format: yaml-frontmatter
     view:
       fields: [title, date, categories, featured, draft]
       primary: title
@@ -27,8 +29,8 @@ content:
         required: false
         description: "Auto-generated from the title if left blank. Use lowercase letters, numbers, and hyphens (e.g. understanding-dependency-injection)."
         pattern:
-          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-          message: "Use only lowercase letters, numbers, and hyphens."
+          regex: "^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+          message: "Leave blank to auto-generate, or use only lowercase letters, numbers, and hyphens."
       - name: excerpt
         label: Short Introduction / Excerpt
         type: text
@@ -60,6 +62,7 @@ content:
         label: Tags
         type: string
         list: true
+        required: false
         description: "Optional keywords to improve client-side search discovery."
       - name: featured
         label: Featured Article
@@ -85,11 +88,15 @@ content:
         label: Article Body
         type: rich-text
         required: true
+        options:
+          format: markdown
+          media: true
 
   - name: categories
     label: Categories Directory
     type: file
     path: content/settings/categories.json
+    format: json
     description: "Manage the ordered list of categories and their short descriptions."
     fields:
       - name: categories

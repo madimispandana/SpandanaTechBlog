@@ -64,8 +64,8 @@ function stripTags(html: string): string {
 }
 
 function splitFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
-  const normalized = raw.replace(/\r\n/g, '\n');
-  const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const match = normalized.match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)([\s\S]*)$/);
   if (!match) {
     return { data: {}, content: normalized };
   }
@@ -81,6 +81,22 @@ function splitFrontmatter(raw: string): { data: Record<string, unknown>; content
   }
 
   return { data: parsed, content: match[2].trim() };
+}
+
+function parseBooleanFlag(val: unknown): boolean {
+  if (typeof val === 'boolean') return val;
+  if (typeof val === 'string') return val.trim().toLowerCase() === 'true';
+  return false;
+}
+
+function normalizeCoverImage(val: unknown): string | undefined {
+  if (typeof val === 'string' && val.trim()) {
+    return val.trim();
+  }
+  if (Array.isArray(val) && typeof val[0] === 'string' && val[0].trim()) {
+    return val[0].trim();
+  }
+  return undefined;
 }
 
 function normalizeStringArray(val: unknown): string[] {
@@ -149,11 +165,10 @@ export function parseArticleMarkdown(
   const categories = normalizeStringArray(data.categories);
   const tags = normalizeStringArray(data.tags);
   const date = normalizeDate(data.date);
-  const featured = Boolean(data.featured);
-  const draft = Boolean(data.draft);
+  const featured = parseBooleanFlag(data.featured);
+  const draft = parseBooleanFlag(data.draft);
 
-  const rawCover = typeof data.coverImage === 'string' ? data.coverImage.trim() : '';
-  const coverImage = rawCover || undefined;
+  const coverImage = normalizeCoverImage(data.coverImage);
   const coverAlt =
     typeof data.coverAlt === 'string' && data.coverAlt.trim()
       ? data.coverAlt.trim()

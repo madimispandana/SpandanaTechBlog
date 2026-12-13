@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Share2 } from 'lucide-react';
 import { useContent } from '../lib/contentContext';
-import { getArticleBySlug, getRelatedArticles } from '../lib/articleHelpers';
-import { formatDisplayDate, slugify } from '../lib/markdown';
+import {
+  getArticleBySlug,
+  getRelatedArticles,
+  resolveCategorySlug,
+} from '../lib/articleHelpers';
+import { formatDisplayDate } from '../lib/markdown';
 import { buildArticleSeo, buildCanonicalUrl, usePageSeo } from '../lib/seo';
 import { Link } from '../lib/router';
 import { ArticleCard } from '../components/ArticleCard';
@@ -14,7 +18,7 @@ interface ArticlePageProps {
 }
 
 export function ArticlePage({ slug }: ArticlePageProps) {
-  const { articles } = useContent();
+  const { articles, categories } = useContent();
   const article = useMemo(() => getArticleBySlug(slug, articles), [slug, articles]);
   const [copiedShare, setCopiedShare] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState<string>('');
@@ -207,7 +211,7 @@ export function ArticlePage({ slug }: ArticlePageProps) {
                   </span>
                 )}
                 <Link
-                  to={`/categories/${slugify(cat)}`}
+                  to={`/categories/${resolveCategorySlug(cat, categories)}`}
                   className="font-medium text-[#FF6B7F] transition-colors hover:text-white"
                 >
                   {cat}

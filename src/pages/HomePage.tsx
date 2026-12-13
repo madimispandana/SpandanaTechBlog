@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useContent } from '../lib/contentContext';
-import { getArticlesByCategory } from '../lib/articleHelpers';
+import { getArticlesByCategory, resolveCategorySlug } from '../lib/articleHelpers';
 import { buildHomeSeo, usePageSeo } from '../lib/seo';
-import { formatDisplayDate, slugify } from '../lib/markdown';
+import { formatDisplayDate } from '../lib/markdown';
 import { Link } from '../lib/router';
 import { ArticleCard } from '../components/ArticleCard';
 import { ArticleCover } from '../components/ArticleCover';
@@ -138,7 +138,7 @@ export function HomePage() {
 
               <div className="flex items-center gap-4 text-sm">
                 <Link
-                  to={`/categories/${slugify(selectedCategory)}`}
+                  to={`/categories/${resolveCategorySlug(selectedCategory, categories)}`}
                   className="font-medium text-[#FF6B7F] hover:text-white"
                 >
                   Open category page

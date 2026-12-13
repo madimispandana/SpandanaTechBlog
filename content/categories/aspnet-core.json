@@ -1,0 +1,5 @@
+{
+  "name": "ASP.NET Core",
+  "slug": "aspnet-core",
+  "description": "Minimal APIs, middleware pipelines, dependency injection, and resilient backend services."
+}

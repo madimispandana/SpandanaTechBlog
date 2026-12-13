@@ -23,8 +23,10 @@ SpandanaTechBlog/
 │   │   ├── designing-resilient-services-on-azure.md
 │   │   ├── practical-rag-architecture-with-llms.md
 │   │   └── why-static-sites-shine-for-technical-writing.md
-│   └── settings/
-│       └── categories.json             # CMS-managed category descriptions
+│   └── categories/                     # CMS-managed category entries (one JSON file per category)
+│       ├── ai-and-llms.json
+│       ├── aspnet-core.json
+│       └── sql.json
 ├── public/
 │   └── assets/
 │       └── images/                     # Cover images & CMS media uploads
@@ -107,9 +109,9 @@ This project already includes a configured `.pages.yml` file at the repository r
 1. Go to [https://app.pagescms.org](https://app.pagescms.org) and click **Sign in with GitHub**.
 2. Authorize Pages CMS and grant access to your `SpandanaTechBlog` repository.
 3. Select the **`SpandanaTechBlog`** repository and the **`main`** branch inside Pages CMS.
-4. Pages CMS will automatically detect `.pages.yml` and display two sections in the sidebar:
+4. Pages CMS will automatically detect `.pages.yml` and display these sections in the sidebar:
    - **Articles** (`content/blog`) — create, edit, feature, draft, or delete blog posts.
-   - **Categories Directory** (`content/settings/categories.json`) — manage category names and descriptions.
+   - **Categories** (`content/categories`) — add, edit, or remove individual categories (each saved as its own JSON file). Any new category added here immediately appears in the **Categories** reference picker when creating or editing articles—no `.pages.yml` edits required.
    - **Media** (`public/assets/images`) — upload and reuse cover images or inline screenshots.
 
 ---
@@ -117,13 +119,14 @@ This project already includes a configured `.pages.yml` file at the repository r
 ## How to Publish Your First Article Without Writing Code
 
 1. Open [https://app.pagescms.org](https://app.pagescms.org) and select **`SpandanaTechBlog`**.
-2. Click **Articles** in the sidebar, then click **Add an entry**.
-3. Fill in the form fields:
+2. *(Optional)* To add a brand-new category first, open **Categories** in the sidebar, click **Add an entry**, enter **Category Name**, optional **URL Slug**, and **Description**, and click **Save**.
+3. Click **Articles** in the sidebar, then click **Add an entry**.
+4. Fill in the form fields:
    - **Title:** Your article headline (required).
    - **Custom URL Slug (Optional):** Leave blank to auto-generate from the title, or type a custom slug like `my-first-azure-app`.
    - **Short Introduction / Excerpt:** 1–2 sentences shown on article cards and search results (required).
    - **Publication Date:** Select the publish date.
-   - **Categories:** Pick one or more categories (or type a new one to create it).
+   - **Categories:** Select one or more categories dynamically loaded from the **Categories** collection.
    - **Tags:** Add optional keywords for search.
    - **Featured Article:** Toggle on if you want it highlighted in the homepage **Featured Articles** section.
    - **Draft:** Keep off to publish immediately, or toggle on to save privately without displaying on the site.

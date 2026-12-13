@@ -4,13 +4,17 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { SITE_CONFIG, normalizeBasePath } from '../src/config/site';
-import { buildCategoryDirectory, loadArticlesFromMap, type ConfiguredCategory } from '../src/lib/articleHelpers';
+import {
+  buildCategoryDirectory,
+  loadArticlesFromMap,
+  loadCategoriesFromMap,
+} from '../src/lib/articleHelpers';
 import { buildArticleSeo, buildCanonicalUrl, buildHomeSeo, type PageSeoMeta } from '../src/lib/seo';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const BLOG_DIR = path.join(ROOT_DIR, 'content', 'blog');
-const CATEGORIES_FILE = path.join(ROOT_DIR, 'content', 'settings', 'categories.json');
+const CATEGORIES_DIR = path.join(ROOT_DIR, 'content', 'categories');
 const BASE_PATH = normalizeBasePath(process.env.BASE_PATH || '/');
 
 function escapeAttr(value: string): string {
@@ -106,10 +110,17 @@ function runPrerender() {
     }
   }
 
-  const configuredCategories: ConfiguredCategory[] = fs.existsSync(CATEGORIES_FILE)
-    ? (JSON.parse(fs.readFileSync(CATEGORIES_FILE, 'utf-8')).categories ?? [])
-    : [];
+  // Read per-category entries from content/categories
+  const categoryFileMap: Record<string, string> = {};
+  if (fs.existsSync(CATEGORIES_DIR)) {
+    for (const file of fs.readdirSync(CATEGORIES_DIR)) {
+      if (file.endsWith('.json')) {
+        categoryFileMap[file] = fs.readFileSync(path.join(CATEGORIES_DIR, file), 'utf-8');
+      }
+    }
+  }
 
+  const configuredCategories = loadCategoriesFromMap(categoryFileMap);
   const articles = loadArticlesFromMap(fileMap, BASE_PATH);
   const categories = buildCategoryDirectory(articles, configuredCategories);
 

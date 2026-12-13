@@ -44,20 +44,15 @@ content:
           format: yyyy-MM-dd
       - name: categories
         label: Categories
-        type: select
+        type: reference
         required: true
+        description: "Select one or more categories from the Categories collection."
         options:
+          collection: categories
           multiple: true
-          creatable: true
-          values:
-            - ".NET & C#"
-            - "ASP.NET Core"
-            - "Azure & Cloud"
-            - "AI & LLMs"
-            - "DevOps"
-            - "JavaScript & Frontend"
-            - "Software Engineering"
-            - "Career & Learning"
+          value: "{fields.name}"
+          label: "{fields.name}"
+          search: name,description
       - name: tags
         label: Tags
         type: string
@@ -93,22 +88,32 @@ content:
           media: true
 
   - name: categories
-    label: Categories Directory
-    type: file
-    path: content/settings/categories.json
+    label: Categories
+    type: collection
+    path: content/categories
+    filename: "{primary}.json"
     format: json
-    description: "Manage the ordered list of categories and their short descriptions."
+    view:
+      fields: [name, slug, description]
+      primary: name
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
-      - name: categories
-        label: Categories
-        type: object
-        list: true
-        fields:
-          - name: name
-            label: Category Name
-            type: string
-            required: true
-          - name: description
-            label: Description
-            type: string
-            required: true
+      - name: name
+        label: Category Name
+        type: string
+        required: true
+      - name: slug
+        label: URL Slug (Optional)
+        type: string
+        required: false
+        description: "Stable URL identifier (e.g. cloud-security). Auto-generated from the category name if left blank."
+        pattern:
+          regex: "^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+          message: "Leave blank to auto-generate, or use only lowercase letters, numbers, and hyphens."
+      - name: description
+        label: Description
+        type: text
+        required: true

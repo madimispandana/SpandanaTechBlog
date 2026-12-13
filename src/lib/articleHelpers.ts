@@ -3,7 +3,44 @@ import { parseArticleMarkdown, slugify } from './markdown';
 
 export interface ConfiguredCategory {
   name: string;
+  slug?: string;
   description: string;
+}
+
+export function loadCategoriesFromMap(files: Record<string, string>): ConfiguredCategory[] {
+  const categories: ConfiguredCategory[] = [];
+
+  for (const [filePath, raw] of Object.entries(files)) {
+    const filename = filePath.split('/').pop() || '';
+    const fallbackSlug = filename.replace(/\.json$/i, '');
+
+    try {
+      const parsed = JSON.parse(raw) as Partial<ConfiguredCategory>;
+      const name = typeof parsed?.name === 'string' ? parsed.name.trim() : '';
+      if (!name) continue;
+
+      const rawSlug =
+        typeof parsed.slug === 'string' && parsed.slug.trim()
+          ? parsed.slug.trim()
+          : slugify(name) || slugify(fallbackSlug);
+      const description =
+        typeof parsed.description === 'string' && parsed.description.trim()
+          ? parsed.description.trim()
+          : `Articles and technical notes categorized under ${name}.`;
+
+      categories.push({
+        name,
+        slug: slugify(rawSlug) || slugify(name),
+        description,
+      });
+    } catch {
+      // Ignore malformed category JSON files rather than crashing the build
+    }
+  }
+
+  return categories.sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+  );
 }
 
 export function loadArticlesFromMap(
@@ -32,9 +69,17 @@ export function buildCategoryDirectory(
   configured: ConfiguredCategory[]
 ): CategoryInfo[] {
   const counts = new Map<string, number>();
+  const displayNames = new Map<string, string>();
+
   for (const article of articles) {
     for (const cat of article.categories) {
-      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+      const normalized = cat.trim();
+      if (!normalized) continue;
+      const lower = normalized.toLowerCase();
+      counts.set(lower, (counts.get(lower) ?? 0) + 1);
+      if (!displayNames.has(lower)) {
+        displayNames.set(lower, normalized);
+      }
     }
   }
 
@@ -43,19 +88,22 @@ export function buildCategoryDirectory(
 
   for (const item of configured) {
     const key = item.name.trim();
-    if (!key || seen.has(key.toLowerCase())) continue;
-    seen.add(key.toLowerCase());
+    const lower = key.toLowerCase();
+    if (!key || seen.has(lower)) continue;
+    seen.add(lower);
+    const resolvedSlug = item.slug && item.slug.trim() ? slugify(item.slug) : slugify(key);
     directory.push({
       name: key,
-      slug: slugify(key),
+      slug: resolvedSlug || slugify(key),
       description: item.description,
-      count: counts.get(key) ?? 0,
+      count: counts.get(lower) ?? 0,
     });
   }
 
-  for (const [catName, count] of counts.entries()) {
-    if (!seen.has(catName.toLowerCase())) {
-      seen.add(catName.toLowerCase());
+  for (const [lower, count] of counts.entries()) {
+    if (!seen.has(lower)) {
+      seen.add(lower);
+      const catName = displayNames.get(lower) || lower;
       directory.push({
         name: catName,
         slug: slugify(catName),
@@ -66,6 +114,12 @@ export function buildCategoryDirectory(
   }
 
   return directory;
+}
+
+export function resolveCategorySlug(categoryName: string, list: CategoryInfo[]): string {
+  const target = categoryName.trim().toLowerCase();
+  const matched = list.find((c) => c.name.toLowerCase() === target);
+  return matched ? matched.slug : slugify(categoryName);
 }
 
 export function getArticleBySlug(slug: string, list: Article[]): Article | undefined {

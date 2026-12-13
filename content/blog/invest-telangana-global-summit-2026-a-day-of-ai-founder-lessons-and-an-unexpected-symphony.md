@@ -36,19 +36,19 @@ A few organisations and ventures caught my attention: RICH, T-Hub, Flashpoint, S
 
 As someone enthusiastic about AI, it was inspiring to see so many people experiment, innovate and build.
 
-One thought stayed with me:
+## One thought stayed with me:
 
 > **The conversation is no longer just about learning how to use AI. It's about identifying problems, coming up with ideas and finding ways to integrate AI into our everyday lives to solve them.**
 
 I also realised that building an AI-powered product is not just about making it work. A scalable product needs serious attention to security, data privacy, infrastructure and quality.
 
-#### AI, IoT and the possibilities of combining technologies
+## AI, IoT and the possibilities of combining technologies
 
 I saw technology being applied across agriculture, healthcare, sports and space.
 
 There was a time when IoT itself felt revolutionary. Today, seeing AI combined with IoT opens up a whole new set of possibilities. It made me realise that innovation isn't necessarily about mastering one technology in isolation. It's also about bringing different technologies together to create something more meaningful and impactful.
 
-#### Lessons beyond technology
+## Lessons beyond technology
 
 Some of my biggest takeaways weren't technical at all. The sessions and conversations with founders taught me a lot about how we carry ourselves, communicate, and approach professional and personal growth.
 
@@ -66,7 +66,7 @@ Some of my biggest takeaways weren't technical at all. The sessions and conversa
 
 Being a good communicator isn't only about speaking well. It's also about listening, understanding and contributing something meaningful to the conversation.
 
-#### Business and entrepreneurship: lessons from founders
+## Business and entrepreneurship: lessons from founders
 
 The founder interactions and panel discussions gave me insights that went beyond building a business. A few that stayed with me:
 
@@ -82,17 +82,17 @@ Sometimes, having someone who disagrees with you is exactly what helps you build
 
 What I appreciated most was that the founders' advice wasn't limited to business. They spoke about quality, how we approach our work, how we present ourselves, and why personal development deserves as much seriousness as professional growth. Growth isn't only about technical skills or career milestones. How we develop as individuals matters just as much.
 
-#### A few little things I'll remember
+## A few little things I'll remember
 
 I appreciated seeing people carefully note down important points and frame their questions so thoughtfully. I've often been teased for writing down almost everything I find important, so seeing others do the same was reassuring and inspiring.
 
 I was also glad to learn more about practical agricultural initiatives like Kheyti, which pairs climate-smart farming solutions with hands-on farmer training and technology-enabled agronomy support, and about RICH's agri-tech work. Seeing technology translated into practical solutions for real-world challenges was genuinely encouraging.
 
-#### And an unexpected ending
+# And an unexpected ending
 
 After a day of learning, exploring and collecting ideas, we attended a concert by **M. M. Keeravani – Bhoomi: A Symphony for Earth**. It was presented at Bharat Future City on the evening of 9 December, with a message of environmental protection and conservation of the planet. It was one of the best and most unexpected ways to close a day.
 
-#### Final thoughts
+## Final thoughts
 
 I attended for just one day, but I left with plenty of ideas, lessons, new connections and a stronger curiosity about what's possible with technology.
 

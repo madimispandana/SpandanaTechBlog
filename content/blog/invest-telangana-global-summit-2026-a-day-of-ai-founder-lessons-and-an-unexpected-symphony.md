@@ -14,11 +14,11 @@ draft: false
 coverImage: /assets/images/invest-2.jpg
 coverAlt: Invest Telangana Global Summit 2026
 ---
-I've always been fascinated by events like the Invest Telangana Global Summit, but I had never attended one. So one of my biggest achievements this year was simply finding the courage to step out and experience it first-hand. I'm genuinely glad I did.
+> I've always been fascinated by events like the Invest Telangana Global Summit, but I had never attended one. So one of my biggest achievements this year was simply finding the courage to step out and experience it first-hand. I'm genuinely glad I did.
 
 The summit was held at Bharat Future City in Hyderabad. It ran from 7 to 9 December 2026. I attended for just one day, 9 December, but I came back with new perspectives, interesting conversations and a much broader understanding of how technology, especially AI, is evolving. 
 
-#### Exploring the AI and innovation landscape
+## Exploring the AI and innovation landscape
 
 What stood out first was the sheer number of startups and organisations exploring AI and using it in innovative ways.
 
@@ -26,7 +26,7 @@ Some were building specialised AI solutions with a strong focus on data privacy 
 
 A few organisations and ventures caught my attention: RICH, T-Hub, Flashpoint, SpinTheory, DoctorC, Gamepoint, TerraTrack, Kheyti, Skyroot Aerospace, Trism Technologies and Replit.
 
-Some highlights:
+### Some highlights:
 
 - **TerraTrack:** Its work on agricultural sustainability and technology-driven monitoring.
 - **Kheyti:** Its climate-smart farming solutions, particularly the Greenhouse-in-a-Box. The kit comes with installation, training, input linkages and ongoing agronomy and market advisory for the farmer. 

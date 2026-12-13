@@ -1,0 +1,107 @@
+media:
+  input: public/assets/images
+  output: /assets/images
+  categories: [image]
+
+content:
+  - name: blog
+    label: Articles
+    type: collection
+    path: content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, categories, featured, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Custom URL Slug (Optional)
+        type: string
+        required: false
+        description: "Auto-generated from the title if left blank. Use lowercase letters, numbers, and hyphens (e.g. understanding-dependency-injection)."
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use only lowercase letters, numbers, and hyphens."
+      - name: excerpt
+        label: Short Introduction / Excerpt
+        type: text
+        required: true
+        description: "A concise 1-2 sentence summary shown on article cards, search results, and social share previews."
+      - name: date
+        label: Publication Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categories
+        label: Categories
+        type: select
+        required: true
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - ".NET & C#"
+            - "ASP.NET Core"
+            - "Azure & Cloud"
+            - "AI & LLMs"
+            - "DevOps"
+            - "JavaScript & Frontend"
+            - "Software Engineering"
+            - "Career & Learning"
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: "Optional keywords to improve client-side search discovery."
+      - name: featured
+        label: Featured Article
+        type: boolean
+        default: false
+        description: "Display this article in the Featured Articles section on the homepage."
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: "Draft articles are excluded from the published website until toggled off."
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
+        description: "Optional 16:9 landscape cover image uploaded to public/assets/images."
+      - name: coverAlt
+        label: Cover Image Alt Text
+        type: string
+        required: false
+        description: "Accessible description of the cover image for screen readers and SEO."
+      - name: body
+        label: Article Body
+        type: rich-text
+        required: true
+
+  - name: categories
+    label: Categories Directory
+    type: file
+    path: content/settings/categories.json
+    description: "Manage the ordered list of categories and their short descriptions."
+    fields:
+      - name: categories
+        label: Categories
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Category Name
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: string
+            required: true
